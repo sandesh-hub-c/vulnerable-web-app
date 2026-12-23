@@ -319,9 +319,19 @@ def page():
     """
 
 
-    cmd = request.args.get("cmd")
+    cmd = request.args.get("cmd", "")
 
-    return subprocess.check_output(cmd, shell=True)
+    allowed_commands = {
+        "list": ["ls"],
+        "pwd": ["pwd"],
+        "whoami": ["whoami"]
+    }
+
+    if cmd not in allowed_commands:
+        return "Invalid command", 400
+
+    command_to_run = allowed_commands[cmd]
+    return subprocess.check_output(command_to_run)
     # command_to_be_executed = ['cat', '/']
     # return subprocess.check_output(command_to_be_executed, shell=True)
 
